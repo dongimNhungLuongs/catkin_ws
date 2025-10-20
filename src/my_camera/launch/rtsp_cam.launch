@@ -1,0 +1,15 @@
+<launch>
+  <arg name="url" default="rtsp://admin:admin@192.168.1.116:8554/live"/>
+  <arg name="use_tcp" default="false"/>
+  <arg name="frame_id" default="camera_optical_frame"/>
+  <!-- Khi chưa có YAML calib, để trống hoặc trỏ dummy.yaml -->
+  <arg name="camera_info_url" default=""/>
+
+  <node pkg="my_camera" type="rtsp_cam_node.py" name="rtsp_cam" output="screen">
+    <param name="url" value="$(arg url)"/>
+    <param name="use_tcp" value="$(arg use_tcp)"/>
+    <param name="frame_id" value="$(arg frame_id)"/>
+    <param name="camera_info_url" value="$(arg camera_info_url)"/>
+    <param name="fps" value="30.0"/>
+  </node>
+</launch>

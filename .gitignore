@@ -1,0 +1,7 @@
+build/
+devel/
+*.swp
+*.log
+*.bag
+*.pyc
+__pycache__/

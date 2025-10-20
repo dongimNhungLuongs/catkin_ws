@@ -1,0 +1,4 @@
+int32 number     # Request: số cần kiểm tra
+---
+bool exists      # Response: có trong mảng không
+

@@ -1,0 +1,10 @@
+<launch>
+  <!-- Chạy image_proc trong namespace 'camera' -->
+  <group ns="camera">
+    <node pkg="image_proc" type="image_proc" name="image_proc" output="screen">
+      <!-- Nhận đúng topic ảnh & camera_info từ node camera -->
+      <remap from="image_raw"   to="/camera/image_raw"/>
+      <remap from="camera_info" to="/camera/camera_info"/>
+    </node>
+  </group>
+</launch>

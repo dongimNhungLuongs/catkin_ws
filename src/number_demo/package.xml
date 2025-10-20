@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>number_demo</name>
+  <version>0.0.1</version>
+  <description>ROS Package for demo</description>
+
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <!-- Build tool dependency (catkin) -->
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- Build-time dependencies -->
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>message_generation</build_depend>
+
+  <!-- Build-time export dependencies -->
+  <build_export_depend>rospy</build_export_depend>
+  <build_export_depend>std_msgs</build_export_depend>
+
+  <!-- Runtime dependencies -->
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <!-- Export additional information -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+  </export>
+</package>

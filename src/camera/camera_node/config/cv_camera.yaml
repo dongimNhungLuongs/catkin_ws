@@ -1,0 +1,6 @@
+camera_info_url: "http://192.168.1.113:8080/video"  # Địa chỉ IP của S22 Ultra
+camera_name: "s22ultra_camera"
+image_width: 640
+image_height: 480
+camera_info_topic: "/camera/camera_info"
+image_raw_topic: "/camera/image_raw"
