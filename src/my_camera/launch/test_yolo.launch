@@ -1,0 +1,18 @@
+<launch>
+    <include file="$(find my_camera)/launch/camera_usbC.launch" />
+
+    <node pkg="my_camera" type="YoloTestOnly.py" name="yolo_tester" output="screen">
+        
+        <param name="image_topic" value="/camera/rgb/image_flipped"/>
+    
+        <param name="model_path" value="$(find my_camera)/scripts/best.pt"/>
+        
+        <param name="target_class" value="box"/>
+        
+        <param name="conf" value="0.3"/>
+        
+    </node>
+
+    <node name="yolo_monitor" pkg="rqt_image_view" type="rqt_image_view" args="/yolo/debug_image"/>
+
+</launch>

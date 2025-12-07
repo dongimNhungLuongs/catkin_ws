@@ -1,5 +1,5 @@
 <launch>
-  <arg name="url" default="rtsp://admin:admin@192.168.1.116:8554/live"/>
+  <arg name="url" default="rtsp://admin:admin@192.168.1.144:8554/live"/>
   <arg name="camera_info_url" default="file://$(find my_camera)/config/camera.yaml"/>
   <arg name="frame_id" default="camera_optical_frame"/>
 

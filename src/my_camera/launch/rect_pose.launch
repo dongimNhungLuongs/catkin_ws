@@ -1,0 +1,22 @@
+<launch>
+  <arg name="image_topic"        default="/camera/image_rect"/>
+  <arg name="camera_info_topic"  default="/camera/camera_info"/>
+  <arg name="rect_width_m"       default="0.30"/>
+  <arg name="rect_height_m"      default="0.20"/>
+  <arg name="camera_frame"       default="camera_optical_frame"/>
+  <arg name="world_frame"        default="world"/>
+  <arg name="min_area_px"        default="8000"/>
+  <arg name="use_distortion"     default="false"/>
+
+  <node pkg="my_camera" type="rect_pose_node.py" name="rect_pose"
+        output="screen" launch-prefix="python3">
+    <param name="image_topic"        value="$(arg image_topic)"/>
+    <param name="camera_info_topic"  value="$(arg camera_info_topic)"/>
+    <param name="rect_width_m"       value="$(arg rect_width_m)"/>
+    <param name="rect_height_m"      value="$(arg rect_height_m)"/>
+    <param name="camera_frame"       value="$(arg camera_frame)"/>
+    <param name="world_frame"        value="$(arg world_frame)"/>
+    <param name="min_area_px"        value="$(arg min_area_px)"/>
+    <param name="use_distortion"     value="$(arg use_distortion)"/>
+  </node>
+</launch>

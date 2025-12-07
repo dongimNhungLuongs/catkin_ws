@@ -1,0 +1,16 @@
+<launch>
+    <node pkg="my_camera" type="MayQuetKeyence.py" name="may_quet_keyence_node" output="screen">
+        
+        <param name="host" value="192.168.0.50"/>
+        <param name="port" value="9004"/>
+
+        <param name="result_terminator" value="\r\n"/>
+        <param name="result_regex" value="^(.*)$"/>
+
+        <param name="trigger_cmd_ascii" value="TRG"/>
+        <param name="trigger_suffix" value="\r"/>
+        <param name="connect_timeout" value="3.0"/>
+        <param name="read_timeout" value="1.0"/>
+        <param name="auto_reconnect" value="true"/>
+    </node>
+</launch>

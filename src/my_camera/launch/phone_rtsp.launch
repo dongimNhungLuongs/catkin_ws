@@ -1,6 +1,6 @@
 <launch>
   <!-- ==== tham số chỉnh nhanh ==== -->
-  <arg name="url" default="rtsp://192.168.1.116:8554/live"/>
+  <arg name="url" default="rtsp://192.168.1.144:8554/live"/>
   <!-- udp hoặc tcp -->
   <arg name="transport" default="udp"/>
   <arg name="camera_optical_frame" default="camera_optical_frame"/>

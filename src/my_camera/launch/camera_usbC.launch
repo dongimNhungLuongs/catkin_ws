@@ -1,0 +1,7 @@
+<launch>
+  <node name="samsung_camera_driver" pkg="my_camera" type="simple_cam_driver.py" output="screen" />
+
+  <node name="image_flipper" pkg="my_camera" type="image_flipper.py" output="screen" />
+
+  <node name="camera_monitor" pkg="rqt_image_view" type="rqt_image_view" respawn="false" output="screen" args="/camera/rgb/image_flipped"/>
+</launch>

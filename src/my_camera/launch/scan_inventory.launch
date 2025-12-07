@@ -1,0 +1,14 @@
+<launch>
+  <!-- Node quét hình vuông + Code39 -->
+  <node pkg="my_camera" type="square_code39_node.py" name="square_code39"
+        output="screen">
+    <param name="image_topic" value="/camera/image_rect"/>
+    <param name="min_area_px" value="8000"/>
+  </node>
+
+  <!-- Node quản lý kho 2x3 -->
+  <node pkg="my_camera" type="inventory_manager.py" name="inventory_manager"
+        output="screen">
+    <param name="db_path" value="$(find my_camera)/db/inventory.json"/>
+  </node>
+</launch>
