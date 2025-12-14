@@ -5,3 +5,6 @@ devel/
 *.bag
 *.pyc
 __pycache__/
+src/my_dataset/
+src/my_camera/my_dataset/
+runs/

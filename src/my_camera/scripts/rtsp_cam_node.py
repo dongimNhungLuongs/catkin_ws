@@ -51,7 +51,7 @@ def load_camera_info(file_url: str, w: int, h: int) -> CameraInfo:
 if __name__ == "__main__":
     rospy.init_node("rtsp_cam_node")
 
-    url  = rospy.get_param("~url", "rtsp://admin:admin@192.168.1.183:8554/live")
+    url  = rospy.get_param("~url", "rtsp://admin:admin@192.168.88.107:8554/live")
     use_tcp = bool(rospy.get_param("~use_tcp", False))
     frame_id = rospy.get_param("~frame_id", "camera_optical_frame")
     camera_info_url = rospy.get_param("~camera_info_url", "") 

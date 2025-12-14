@@ -1,6 +1,6 @@
 <launch>
     <arg name="camera_name" default="camera" />
-    <arg name="url" default="rtsp://admin:admin@192.168.1.183:8554/live" />
+    <arg name="url" default="rtsp://admin:admin@192.168.88.107:8554/live" />
     <arg name="camera_info_url" default="file://$(find my_camera)/config/camera_info.yaml" />
 
     <node pkg="my_camera" type="rtsp_cam_node.py" name="rtsp_cam" output="screen">
