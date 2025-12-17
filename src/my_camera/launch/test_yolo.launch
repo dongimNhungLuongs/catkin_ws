@@ -1,23 +1,77 @@
 <launch>
-    <include file="$(find my_camera)/launch/advanced_usb.launch" />
+  <!-- =======================
+       Các tham số chỉnh nhanh
+       ======================= -->
+  <arg name="image_topic" default="/camera/rgb/image_flipped"/>
+  <arg name="model_path"  default="$(find my_camera)/scripts/best.pt"/>
+  <arg name="target_class" default="box"/>
+  <arg name="conf" default="0.85"/>
+  <arg name="min_area" default="1500.0"/>
 
+  <!-- PLC -->
+  <arg name="plc_ip" default="192.168.0.1"/>
+  <arg name="rack" default="0"/>
+  <arg name="slot" default="1"/>
+  <arg name="db_num" default="21"/>
+  <arg name="db_byte" default="0"/>
+  <arg name="db_bit" default="0"/>
 
-    <node pkg="my_camera" type="YoloTestOnly.py" name="yolo_tester_node" output="screen">
-        
-        <param name="image_topic" value="/camera/rgb/image_flipped"/>
-    
-        <param name="model_path" value="$(find my_camera)/scripts/best.pt"/>
-        
-        <param name="target_class" value="box"/>
-        
-        <param name="conf" value="0.85"/>
-        
-        <param name="min_area" value="1500.0"/>
+  <!-- =======================  
+       1) Camera (USB Advanced)
+       ======================= -->
+  <include file="$(find my_camera)/launch/advanced_usb.launch" />
 
-        <param name="stable_frames" value="3"/>
-    </node>
+  <!-- =======================
+       2) YOLO detect
+       ======================= -->
+  <node pkg="my_camera" type="YoloTestOnly.py" name="yolo_tester_node" output="screen">
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="model_path"  value="$(arg model_path)"/>
+    <param name="target_class" value="$(arg target_class)"/>
+    <param name="conf" value="$(arg conf)"/>
+    <param name="min_area" value="$(arg min_area)"/>
 
+    <!-- Nếu bạn đang dùng bản nâng cấp hysteresis -->
+    <!-- (Nếu chưa dùng, để cũng không sao – node sẽ bỏ qua param lạ) -->
+    <param name="stable_on_frames" value="3"/>
+    <param name="stable_off_frames" value="4"/>
 
-    <node name="yolo_monitor_view" pkg="rqt_image_view" type="rqt_image_view" args="/yolo/debug_image"/>
+    <!-- Nếu bạn đang dùng bản nâng cấp preprocess -->
+    <param name="pre_enable" value="true"/>
+    <param name="pre_v_clip" value="240"/>
+    <param name="pre_gamma" value="1.35"/>
+    <param name="pre_clahe" value="true"/>
+    <param name="pre_denoise" value="true"/>
+    <param name="pre_denoise_method" value="gaussian"/>
+    <param name="debug_on_preproc" value="true"/>
+  </node>
 
+  <!-- =======================
+       3) PLC Bridge (nhận /box_detector/is_box và ghi DBX)
+       ======================= -->
+  <node pkg="my_camera" type="plc_bridge_node.py" name="plc_bridge" output="screen"
+        respawn="true" respawn_delay="2.0">
+
+    <param name="plc_ip" value="$(arg plc_ip)"/>
+    <param name="rack" value="$(arg rack)"/>
+    <param name="slot" value="$(arg slot)"/>
+
+    <param name="db_num" value="$(arg db_num)"/>
+    <param name="db_byte" value="$(arg db_byte)"/>
+    <param name="db_bit" value="$(arg db_bit)"/>
+
+    <!-- Nếu plc_bridge_node.py bản nâng cấp có param topic_in -->
+    <param name="topic_in" value="/box_detector/is_box"/>
+
+    <param name="only_on_change" value="true"/>
+    <param name="write_rate_hz" value="10"/>
+    <param name="verify_readback" value="false"/>
+    <param name="safe_reset_on_shutdown" value="true"/>
+    <param name="shutdown_value" value="false"/>
+  </node>
+
+  <!-- =======================
+       4) Debug viewer
+       ======================= -->
+  <node name="yolo_monitor_view" pkg="rqt_image_view" type="rqt_image_view" args="/yolo/debug_image"/>
 </launch>
